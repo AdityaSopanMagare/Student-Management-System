@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Student Management System</h1>
+      <div class="counter-badge">Total Students: <span id="totalCount">0</span></div>
+    </div>
+
+    <form id="studentForm">
+      <div class="form-group">
+        <input type="text" id="rollNo" placeholder="Roll Number (e.g. 101)" required />
+        <input type="text" id="fullName" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email Address" required />
+        <select id="course" required>
+          <option value="">Select Course</option>
+          <option value="BCS">BCS</option>
+          <option value="BCA">BCA</option>
+          <option value="B.Sc. IT">B.Sc. IT</option>
+          <option value="MCA">MCA</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn-primary" id="submitBtn">Add Student</button>
+        <button type="button" class="btn-secondary" id="resetBtn">Clear</button>
+        <button type="button" class="btn-export" id="exportBtn">Export to Excel (CSV)</button>
+      </div>
+    </form>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="Search by Name, Roll No, or Course..." />
+
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody"></tbody>
+    </table>
+    <p id="emptyMsg" class="empty-msg">No students added yet.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
